@@ -68,6 +68,11 @@ def info_n():
     return render_template("agent_control_panel.html", temporary_form="info_name")
 
 
+@app.route("/del_all")
+def del_all():
+    return render_template("agent_control_panel.html", temporary_form="del_all")
+
+
 @app.route("/add", methods=["POST"])
 def add_inf():
     agent_name = request.form.get("secret-name")
@@ -147,6 +152,16 @@ def del_inf():
             return render_template("agent_control_panel.html", commit_message="not_del")
     except (ValueError, Exception):
         return render_template("agent_control_panel.html", commit_message="not_del")
+
+
+@app.route("/delall", methods=["POST"])
+def delall():
+    print(request.form.get("end"))
+    if request.form.get("end") == 'YES':
+        Agent.query.delete()
+        db.session.commit()
+        return render_template("agent_control_panel.html", commit_message="del")
+    return render_template("agent_control_panel.html", commit_message="not_del")
 
 
 # Запуск сервера

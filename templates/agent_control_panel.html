@@ -111,6 +111,16 @@
                 <button type="submit" class="button">Receive</button>
             </form>
         </div>
+    {% elif temporary_form == "del_all" %}
+        <div class="temporary">
+            <form action="/delall" method="post">
+                <div class="parameter">
+                    <label for="end">Are you sure? Delete all data? Only "YES" </label>
+                    <input type="text" id="end" name="end" required>
+                </div>
+                <button type="submit" class="button">Receive</button>
+            </form>
+        </div>
     {% endif %}
     {% if temporary_table=="info" %}
         <div class="temporary">
@@ -119,7 +129,10 @@
     {% else %}
         <div class="temporary">
             {% for item in answer %}
+            <div class="agent-menu">
                 <h3>{{item.id}} {{item.agent_name}}</h3>
+                <a href="mailto:{{item.email}}" class="email-button">📧</a>
+            </div>
             {% endfor %}
         </div>
     {% endif %}

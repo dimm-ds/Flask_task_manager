@@ -55,9 +55,10 @@ form {
     padding: 10px;
 }
 
-.parameter {
+.parameter, .agent-menu {
     display: flex;
     justify-content: space-between;
+    align-items: center;
 }
 
 form button {
@@ -73,4 +74,20 @@ h2 {
     text-align: center;
     margin-top: 100px;
     color: rgb(52, 240, 68);
+}
+
+h3 {
+    margin:5px
+}
+
+.secret-button {
+    color: black;
+}
+
+.secret-button:hover {
+    color: red;
+}
+
+.agent-menu a {
+    text-decoration:none
 }
