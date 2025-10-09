@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block title %}Agent control panel{% endblock %}
+
+{% block content %}
+    {% if commit_message=="not_add_name" %}
+        <h2>The agent with that name is already in the database</h2>
+    {% elif commit_message=="not_add_phone" %}
+        <h2>The phone number is already in the database</h2>
+    {% elif commit_message=="not_add_email" %}
+        <h2>The email is already in the database</h2>
+    {% elif commit_message=="add" %}
+        <h2>Data has been successfully added</h2>
+    {% elif commit_message=="del" %}
+        <h2>Data has been successfully deleted</h2>
+    {% elif commit_message=="not_del" %}
+        <h2>There is no data to delete</h2>
+    {% elif commit_message=="edit" %}
+        <h2>Data changed successfully</h2>
+    {% elif commit_message=="not_info" %}
+        <h2>No data found</h2>
+    {% endif %}
+
+    {% if temporary_form == "add_info" %}
+        <div class="temporary">
+            <form action="/add" method="post">
+                <div class="parameter">
+                    <label for="secret-name">Secret name:</label>
+                    <input type="text" id="secret-name" name="secret-name" required>
+                </div>
+                <div class="parameter">
+                    <label for="phone">Phone:</label>
+                    <input type="text" id="phone" name="phone" required>
+                </div>
+                <div class="parameter">
+                    <label for="email">Email:</label>
+                    <input type="text" id="email" name="email" required>
+                </div>
+                <div class="parameter">
+                    <label for="access-level">Access level:</label>
+                    <input type="text" id="access-level" name="access-level" list="access-levels" required>
+                        <datalist id="access-levels">
+                            <option value="1 - State secret">
+                            <option value="2 - Top secret">
+                            <option value="3 - Secret">
+                        </datalist>
+                </div>
+
+                <button type="submit" class="button">Save.</button>
+            </form>
+        </div>
+    {% elif temporary_form == "info_id" %}
+        <div class="temporary">
+            <form action="/info" method="post">
+                <div class="parameter">
+                    <label for="id">Agent's ID:</label>
+                    <input type="text" id="id" name="id" required>
+                </div>
+                <button type="submit" class="button">Receive</button>
+            </form>
+        </div>
+    {% elif temporary_form == "edit_id" %}
+         <div class="temporary">
+            <form action="/edit" method="post">
+                <div class="parameter">
+                    <label for="id">Agent's ID:</label>
+                    <input type="text" id="id" name="id" required>
+                </div>
+                <div class="parameter">
+                    <label for="secret-name">Secret name:</label>
+                    <input type="text" id="secret-name" name="secret-name" required>
+                </div>
+                <div class="parameter">
+                    <label for="phone">Phone:</label>
+                    <input type="text" id="phone" name="phone" required>
+                </div>
+                <div class="parameter">
+                    <label for="email">Email:</label>
+                    <input type="text" id="email" name="email" required>
+                </div>
+                <div class="parameter">
+                    <label for="access-level">Access level:</label>
+                    <input type="text" id="access-level" name="access-level" list="access-levels" required>
+                        <datalist id="access-levels">
+                            <option value="1 - State secret">
+                            <option value="2 - Top secret">
+                            <option value="3 - Secret">
+                        </datalist>
+                </div>
+
+                <button type="submit" class="button">Save.</button>
+            </form>
+        </div>
+    {% elif temporary_form == "del_id" %}
+        <div class="temporary">
+            <form action="/del" method="post">
+                <div class="parameter">
+                    <label for="id">Agent's ID:</label>
+                    <input type="text" id="id" name="id" required>
+                </div>
+                <button type="submit" class="button">Delete</button>
+            </form>
+        </div>
+    {% elif temporary_form == "info_name" %}
+        <div class="temporary">
+            <form action="/info" method="post">
+                <div class="parameter">
+                    <label for="name">Secret name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <button type="submit" class="button">Receive</button>
+            </form>
+        </div>
+    {% endif %}
+    {% if temporary_table=="info" %}
+        <div class="temporary">
+            {{answer|safe}}
+        </div>
+    {% else %}
+        <div class="temporary">
+            {% for item in answer %}
+                <h3>{{item.id}} {{item.agent_name}}</h3>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}
