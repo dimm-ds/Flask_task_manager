@@ -17,6 +17,8 @@
         <h2>There is no data to delete</h2>
     {% elif commit_message=="edit" %}
         <h2>Data changed successfully</h2>
+     {% elif commit_message=="not_edit" %}
+        <h2>No data found</h2>
     {% elif commit_message=="not_info" %}
         <h2>No data found</h2>
     {% endif %}
@@ -60,47 +62,70 @@
             </form>
         </div>
     {% elif temporary_form == "edit_id" %}
-         <div class="temporary">
-            <form action="/edit" method="post">
+        <div class="temporary">
+            <form action="/edit/{{ agent_id }}" method="post" id="editForm">
+                <input type="hidden" name="_method" value="PATCH">
+
                 <div class="parameter">
                     <label for="id">Agent's ID:</label>
-                    <input type="text" id="id" name="id" required>
-                </div>
-                <div class="parameter">
-                    <label for="secret-name">Secret name:</label>
-                    <input type="text" id="secret-name" name="secret-name" required>
-                </div>
-                <div class="parameter">
-                    <label for="phone">Phone:</label>
-                    <input type="text" id="phone" name="phone" required>
-                </div>
-                <div class="parameter">
-                    <label for="email">Email:</label>
-                    <input type="text" id="email" name="email" required>
-                </div>
-                <div class="parameter">
-                    <label for="access-level">Access level:</label>
-                    <input type="text" id="access-level" name="access-level" list="access-levels" required>
-                        <datalist id="access-levels">
-                            <option value="1 - State secret">
-                            <option value="2 - Top secret">
-                            <option value="3 - Secret">
-                        </datalist>
+                    <input type="text" id="id" name="id" required onchange="updateFormAction(this.value)">
                 </div>
 
-                <button type="submit" class="button">Save.</button>
+                <div class="parameter">
+                    <label for="secret-name">Secret name:</label>
+                    <input type="text" id="secret-name" name="secret-name">
+                </div>
+
+                <div class="parameter">
+                    <label for="phone">Phone:</label>
+                    <input type="text" id="phone" name="phone">
+                </div>
+
+                <div class="parameter">
+                    <label for="email">Email:</label>
+                    <input type="text" id="email" name="email">
+                </div>
+
+                <div class="parameter">
+                    <label for="access-level">Access level:</label>
+                    <input type="text" id="access-level" name="access-level" list="access-levels">
+                    <datalist id="access-levels">
+                        <option value="1 - State secret">
+                        <option value="2 - Top secret">
+                        <option value="3 - Secret">
+                    </datalist>
+                </div>
+
+                <button type="submit" class="button">Save</button>
             </form>
         </div>
+
+        <script>
+        function updateFormAction(agentId) {
+            document.getElementById('editForm').action = `/edit/${agentId}`;
+        }
+        </script>
+
     {% elif temporary_form == "del_id" %}
         <div class="temporary">
-            <form action="/del" method="post">
+            <div class="form">
                 <div class="parameter">
                     <label for="id">Agent's ID:</label>
                     <input type="text" id="id" name="id" required>
                 </div>
-                <button type="submit" class="button">Delete</button>
-            </form>
+                <button onclick="deleteAgent()" class="button">Delete</button>
+            </div>
         </div>
+
+        <script>
+			function  deleteAgent(){
+				const agentId = document.getElementById('id').value;
+				if (agentId) {
+					window.location.href = `/del/${agentId}`;
+				}
+			}
+		</script>
+
     {% elif temporary_form == "info_name" %}
         <div class="temporary">
             <form action="/info" method="post">
@@ -124,14 +149,14 @@
     {% endif %}
     {% if temporary_table=="info" %}
         <div class="temporary">
-            {{answer|safe}}
+            {{agent|safe}}
         </div>
     {% else %}
         <div class="temporary">
-            {% for item in answer %}
+            {% for agent in agent_list %}
             <div class="agent-menu">
-                <h3>{{item.id}} {{item.agent_name}}</h3>
-                <a href="mailto:{{item.email}}" class="email-button">📧</a>
+                <h3>{{agent['id']}} {{agent['agent_name']}}</h3>
+                <a href="mailto:{{agent['email']}}" class="email-button">📧</a>
             </div>
             {% endfor %}
         </div>
